@@ -1,0 +1,444 @@
+local CoreGui = game:GetService("CoreGui")
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = CoreGui
+ScreenGui.ResetOnSpawn = false
+
+local Frame = Instance.new('Frame')
+Frame.Parent = ScreenGui
+Frame.Visible = true
+Frame.Size = UDim2.new(0, 792, 0, 494)
+Frame.Position = UDim2.new(0.5, -396, 0.5, -247)
+Frame.Rotation = 0
+Frame.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Frame.BackgroundTransparency = 0
+Frame.BorderSizePixel = 5
+Frame.BorderColor3 = Color3.fromRGB(76,0,255)
+
+local ImageLabel = Instance.new('ImageLabel')
+ImageLabel.Parent = Frame
+ImageLabel.Visible = true
+ImageLabel.Size = UDim2.new(0.08081000298261642,0,0.11153999716043472,0)
+ImageLabel.Position = UDim2.new(0.002529999939724803,0,0.0038499999791383743,0)
+ImageLabel.Rotation = 0
+ImageLabel.BackgroundColor3 = Color3.fromRGB(255,255,255)
+ImageLabel.BackgroundTransparency = 0
+ImageLabel.BorderSizePixel = 0
+ImageLabel.BorderColor3 = Color3.fromRGB(27,42,53)
+ImageLabel.Image = [[rbxassetid://98263909680428]]
+ImageLabel.ImageTransparency = 0
+ImageLabel.ImageRectOffset = Vector2.new(0,0)
+ImageLabel.ImageRectSize = Vector2.new(0,0)
+
+local UIDragDetector = Instance.new('UIDragDetector')
+UIDragDetector.Parent = Frame
+
+local TextBox = Instance.new('TextBox')
+TextBox.Parent = Frame
+TextBox.Visible = true
+TextBox.Size = UDim2.new(0.671720027923584,0,0.6115400195121765,0)
+TextBox.Position = UDim2.new(0.0429299995303154,0,0.12691999971866608,0)
+TextBox.Rotation = 0
+TextBox.BackgroundColor3 = Color3.fromRGB(175,175,175)
+TextBox.BackgroundTransparency = 0
+TextBox.BorderSizePixel = 3
+TextBox.BorderColor3 = Color3.fromRGB(17,187,255)
+TextBox.Text = [[= require tidak di dukung=]]
+TextBox.TextColor3 = Color3.fromRGB(27,42,53)
+TextBox.TextTransparency = 0
+TextBox.TextSize = 20
+TextBox.TextWrapped = true
+TextBox.TextScaled = false
+TextBox.Font = Enum.Font.Code
+TextBox.TextXAlignment = Enum.TextXAlignment.Left
+TextBox.TextYAlignment = Enum.TextYAlignment.Top
+TextBox.ClearTextOnFocus = false
+TextBox.MultiLine = true
+
+local Execute = Instance.new('TextButton')
+Execute.Parent = Frame
+Execute.Visible = true
+Execute.Size = UDim2.new(0.1994899958372116,0,0.15769000351428986,0)
+Execute.Position = UDim2.new(0.04544999822974205,0,0.7730799913406372,0)
+Execute.Rotation = 0
+Execute.BackgroundColor3 = Color3.fromRGB(175,175,175)
+Execute.BackgroundTransparency = 0
+Execute.BorderSizePixel = 3
+Execute.BorderColor3 = Color3.fromRGB(7,178,255)
+Execute.Text = [[Execute]]
+Execute.TextColor3 = Color3.fromRGB(27,42,53)
+Execute.TextTransparency = 0
+Execute.TextSize = 25
+Execute.TextWrapped = false
+Execute.TextScaled = false
+Execute.Font = Enum.Font.Legacy
+Execute.TextXAlignment = Enum.TextXAlignment.Center
+Execute.TextYAlignment = Enum.TextYAlignment.Center
+Execute.MouseButton1Click:Connect(function()
+	local success, err = pcall(function()
+		local func = loadstring(TextBox.Text)
+		if func then
+			func()
+		end
+	end)
+	if not success then
+		warn(err)
+	end
+end)
+
+local Clear = Instance.new('TextButton')
+Clear.Parent = Frame
+Clear.Visible = true
+Clear.Size = UDim2.new(0.1994899958372116,0,0.15769000351428986,0)
+Clear.Position = UDim2.new(0.26,0,0.7730799913406372,0)
+Clear.Rotation = 0
+Clear.BackgroundColor3 = Color3.fromRGB(175,175,175)
+Clear.BackgroundTransparency = 0
+Clear.BorderSizePixel = 3
+Clear.BorderColor3 = Color3.fromRGB(7,178,255)
+Clear.Text = [[Clear]]
+Clear.TextColor3 = Color3.fromRGB(27,42,53)
+Clear.TextTransparency = 0
+Clear.TextSize = 25
+Clear.TextWrapped = false
+Clear.TextScaled = false
+Clear.Font = Enum.Font.Legacy
+Clear.TextXAlignment = Enum.TextXAlignment.Center
+Clear.TextYAlignment = Enum.TextYAlignment.Center
+Clear.MouseButton1Click:Connect(function()
+	TextBox.Text = ""
+end)
+
+local INJECT = Instance.new('TextButton')
+INJECT.Parent = Frame
+INJECT.Visible = true
+INJECT.Size = UDim2.new(0.1994899958372116,0,0.15769000351428986,0)
+INJECT.Position = UDim2.new(0.475,0,0.7730799913406372,0)
+INJECT.Rotation = 0
+INJECT.BackgroundColor3 = Color3.fromRGB(175,175,175)
+INJECT.BackgroundTransparency = 0
+INJECT.BorderSizePixel = 3
+INJECT.BorderColor3 = Color3.fromRGB(7,178,255)
+INJECT.Text = [[INJECT]]
+INJECT.TextColor3 = Color3.fromRGB(27,42,53)
+INJECT.TextTransparency = 0
+INJECT.TextSize = 24
+INJECT.TextWrapped = false
+INJECT.TextScaled = false
+INJECT.Font = Enum.Font.Legacy
+INJECT.TextXAlignment = Enum.TextXAlignment.Center
+INJECT.TextYAlignment = Enum.TextYAlignment.Center
+INJECT.MouseButton1Click:Connect(function()
+	local CoreGui = game:GetService("CoreGui")
+	local TweenService = game:GetService("TweenService")
+	local RunService = game:GetService("RunService")
+
+	local ScreenGuiAnim = Instance.new("ScreenGui")
+	ScreenGuiAnim.Parent = CoreGui
+	ScreenGuiAnim.ResetOnSpawn = false
+
+	local MovingImage = Instance.new("ImageLabel")
+	MovingImage.Parent = ScreenGuiAnim
+	MovingImage.Size = UDim2.new(0, 250, 0, 250)
+	MovingImage.Position = UDim2.new(0.5, -125, 0.5, -125)
+	MovingImage.BackgroundTransparency = 1
+	MovingImage.Image = [[rbxassetid://98263909680428]]
+	MovingImage.Rotation = 0
+
+	local tweenInfo = TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local goal = {
+		Position = UDim2.new(0, 20, 1, -270)
+	}
+
+	local tween = TweenService:Create(MovingImage, tweenInfo, goal)
+	tween:Play()
+
+	tween.Completed:Connect(function()
+		RunService.RenderStepped:Connect(function()
+			MovingImage.Rotation = MovingImage.Rotation + 2
+		end)
+	end)
+end)
+
+local TextLabel = Instance.new('TextLabel')
+TextLabel.Parent = Frame
+TextLabel.Visible = true
+TextLabel.Size = UDim2.new(0.31060999631881714,0,0.10384999960660934,0)
+TextLabel.Position = UDim2.new(0.08838000148534775,0,0.011540000326931477,0)
+TextLabel.Rotation = 0
+TextLabel.BackgroundColor3 = Color3.fromRGB(255,255,255)
+TextLabel.BackgroundTransparency = 0
+TextLabel.BorderSizePixel = 0
+TextLabel.BorderColor3 = Color3.fromRGB(27,42,53)
+TextLabel.Text = [[Project r00b-Xploit F3X]]
+TextLabel.TextColor3 = Color3.fromRGB(27,42,53)
+TextLabel.TextTransparency = 0
+TextLabel.TextSize = 17
+TextLabel.TextWrapped = false
+TextLabel.TextScaled = false
+TextLabel.Font = Enum.Font.Legacy
+TextLabel.TextXAlignment = Enum.TextXAlignment.Center
+TextLabel.TextYAlignment = Enum.TextYAlignment.Center
+
+local CloseButton = Instance.new('TextButton')
+CloseButton.Parent = Frame
+CloseButton.Visible = true
+CloseButton.Size = UDim2.new(0.05051000043749809,0,0.09230999648571014,0)
+CloseButton.Position = UDim2.new(0.9393900036811829,0,0.0038499999791383743,0)
+CloseButton.Rotation = 0
+CloseButton.BackgroundColor3 = Color3.fromRGB(255,255,255)
+CloseButton.BackgroundTransparency = 0
+CloseButton.BorderSizePixel = 0
+CloseButton.BorderColor3 = Color3.fromRGB(27,42,53)
+CloseButton.Text = [[X]]
+CloseButton.TextColor3 = Color3.fromRGB(255,0,0)
+CloseButton.TextTransparency = 0
+CloseButton.TextSize = 20
+CloseButton.TextWrapped = false
+CloseButton.TextScaled = false
+CloseButton.Font = Enum.Font.Legacy
+CloseButton.TextXAlignment = Enum.TextXAlignment.Center
+CloseButton.TextYAlignment = Enum.TextYAlignment.Center
+CloseButton.MouseButton1Click:Connect(function()
+	ScreenGui:Destroy()
+end)
+
+local Frame_1 = Instance.new('Frame')
+Frame_1.Parent = Frame
+Frame_1.Visible = true
+Frame_1.Size = UDim2.new(0.2424200028181076,0,0.8269199728965759,0)
+Frame_1.Position = UDim2.new(0.7398999929428101,0,0.12691999971866608,0)
+Frame_1.Rotation = 0
+Frame_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Frame_1.BackgroundTransparency = 0
+Frame_1.BorderSizePixel = 3
+Frame_1.BorderColor3 = Color3.fromRGB(11,164,255)
+
+local r00bgui_ExploitersF3XGUITxt = Instance.new('TextButton')
+r00bgui_ExploitersF3XGUITxt.Parent = Frame_1
+r00bgui_ExploitersF3XGUITxt.Visible = true
+r00bgui_ExploitersF3XGUITxt.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+r00bgui_ExploitersF3XGUITxt.Position = UDim2.new(0.010420000180602074,0,0,0)
+r00bgui_ExploitersF3XGUITxt.Rotation = 0
+r00bgui_ExploitersF3XGUITxt.BackgroundColor3 = Color3.fromRGB(209,209,209)
+r00bgui_ExploitersF3XGUITxt.BackgroundTransparency = 0
+r00bgui_ExploitersF3XGUITxt.BorderSizePixel = 3
+r00bgui_ExploitersF3XGUITxt.BorderColor3 = Color3.fromRGB(0,62,255)
+r00bgui_ExploitersF3XGUITxt.Text = [[r00bgui_ExploitersF3XGUI.txt]]
+r00bgui_ExploitersF3XGUITxt.TextColor3 = Color3.fromRGB(27,42,53)
+r00bgui_ExploitersF3XGUITxt.TextTransparency = 0
+r00bgui_ExploitersF3XGUITxt.TextSize = 8
+r00bgui_ExploitersF3XGUITxt.TextWrapped = false
+r00bgui_ExploitersF3XGUITxt.TextScaled = false
+r00bgui_ExploitersF3XGUITxt.Font = Enum.Font.Legacy
+r00bgui_ExploitersF3XGUITxt.TextXAlignment = Enum.TextXAlignment.Center
+r00bgui_ExploitersF3XGUITxt.TextYAlignment = Enum.TextYAlignment.Center
+r00bgui_ExploitersF3XGUITxt.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://pastebin.com/raw/wEyZadiG"))()
+end)
+
+local INJECT_Skyr00bF3Xtxt = Instance.new('TextButton')
+INJECT_Skyr00bF3Xtxt.Parent = Frame_1
+INJECT_Skyr00bF3Xtxt.Visible = true
+INJECT_Skyr00bF3Xtxt.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+INJECT_Skyr00bF3Xtxt.Position = UDim2.new(0.010420000180602074,0,0.115,0)
+INJECT_Skyr00bF3Xtxt.Rotation = 0
+INJECT_Skyr00bF3Xtxt.BackgroundColor3 = Color3.fromRGB(209,209,209)
+INJECT_Skyr00bF3Xtxt.BackgroundTransparency = 0
+INJECT_Skyr00bF3Xtxt.BorderSizePixel = 3
+INJECT_Skyr00bF3Xtxt.BorderColor3 = Color3.fromRGB(0,62,255)
+INJECT_Skyr00bF3Xtxt.Text = [[INJECT Skyr00bF3X.txt]]
+INJECT_Skyr00bF3Xtxt.TextColor3 = Color3.fromRGB(27,42,53)
+INJECT_Skyr00bF3Xtxt.TextTransparency = 0
+INJECT_Skyr00bF3Xtxt.TextSize = 8
+INJECT_Skyr00bF3Xtxt.TextWrapped = false
+INJECT_Skyr00bF3Xtxt.TextScaled = false
+INJECT_Skyr00bF3Xtxt.Font = Enum.Font.Legacy
+INJECT_Skyr00bF3Xtxt.TextXAlignment = Enum.TextXAlignment.Center
+INJECT_Skyr00bF3Xtxt.TextYAlignment = Enum.TextYAlignment.Center
+INJECT_Skyr00bF3Xtxt.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://pastebin.com/raw/5z4Lijq5"))()
+end)
+
+local BluetoothSp00ky2F3XGui = Instance.new('TextButton')
+BluetoothSp00ky2F3XGui.Parent = Frame_1
+BluetoothSp00ky2F3XGui.Visible = true
+BluetoothSp00ky2F3XGui.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+BluetoothSp00ky2F3XGui.Position = UDim2.new(0.010420000180602074,0,0.23,0)
+BluetoothSp00ky2F3XGui.Rotation = 0
+BluetoothSp00ky2F3XGui.BackgroundColor3 = Color3.fromRGB(209,209,209)
+BluetoothSp00ky2F3XGui.BackgroundTransparency = 0
+BluetoothSp00ky2F3XGui.BorderSizePixel = 3
+BluetoothSp00ky2F3XGui.BorderColor3 = Color3.fromRGB(0,62,255)
+BluetoothSp00ky2F3XGui.Text = [[BluetoothSp00ky2F3XGUI.txt]]
+BluetoothSp00ky2F3XGui.TextColor3 = Color3.fromRGB(27,42,53)
+BluetoothSp00ky2F3XGui.TextTransparency = 0
+BluetoothSp00ky2F3XGui.TextSize = 8
+BluetoothSp00ky2F3XGui.TextWrapped = false
+BluetoothSp00ky2F3XGui.TextScaled = false
+BluetoothSp00ky2F3XGui.Font = Enum.Font.Legacy
+BluetoothSp00ky2F3XGui.TextXAlignment = Enum.TextXAlignment.Center
+BluetoothSp00ky2F3XGui.TextYAlignment = Enum.TextYAlignment.Center
+BluetoothSp00ky2F3XGui.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://pastebin.com/raw/nccy6LKn"))()
+end)
+
+local BluetoothSp00ky2F3Xv2txt = Instance.new('TextButton')
+BluetoothSp00ky2F3Xv2txt.Parent = Frame_1
+BluetoothSp00ky2F3Xv2txt.Visible = true
+BluetoothSp00ky2F3Xv2txt.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+BluetoothSp00ky2F3Xv2txt.Position = UDim2.new(0.010420000180602074,0,0.345,0)
+BluetoothSp00ky2F3Xv2txt.Rotation = 0
+BluetoothSp00ky2F3Xv2txt.BackgroundColor3 = Color3.fromRGB(209,209,209)
+BluetoothSp00ky2F3Xv2txt.BackgroundTransparency = 0
+BluetoothSp00ky2F3Xv2txt.BorderSizePixel = 3
+BluetoothSp00ky2F3Xv2txt.BorderColor3 = Color3.fromRGB(0,62,255)
+BluetoothSp00ky2F3Xv2txt.Text = [[BluetoothSp00ky2F3XGUIv2.txt]]
+BluetoothSp00ky2F3Xv2txt.TextColor3 = Color3.fromRGB(27,42,53)
+BluetoothSp00ky2F3Xv2txt.TextTransparency = 0
+BluetoothSp00ky2F3Xv2txt.TextSize = 8
+BluetoothSp00ky2F3Xv2txt.TextWrapped = false
+BluetoothSp00ky2F3Xv2txt.TextScaled = false
+BluetoothSp00ky2F3Xv2txt.Font = Enum.Font.Legacy
+BluetoothSp00ky2F3Xv2txt.TextXAlignment = Enum.TextXAlignment.Center
+BluetoothSp00ky2F3Xv2txt.TextYAlignment = Enum.TextYAlignment.Center
+BluetoothSp00ky2F3Xv2txt.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://pastebin.com/raw/88Pszhqd"))() 
+end)
+
+local RipahaccerF3Xguitxt = Instance.new('TextButton')
+RipahaccerF3Xguitxt.Parent = Frame_1
+RipahaccerF3Xguitxt.Visible = true
+RipahaccerF3Xguitxt.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+RipahaccerF3Xguitxt.Position = UDim2.new(0.010420000180602074,0,0.46,0)
+RipahaccerF3Xguitxt.Rotation = 0
+RipahaccerF3Xguitxt.BackgroundColor3 = Color3.fromRGB(209,209,209)
+RipahaccerF3Xguitxt.BackgroundTransparency = 0
+RipahaccerF3Xguitxt.BorderSizePixel = 3
+RipahaccerF3Xguitxt.BorderColor3 = Color3.fromRGB(0,62,255)
+RipahaccerF3Xguitxt.Text = [[RipahaccerF3X-gui.txt]]
+RipahaccerF3Xguitxt.TextColor3 = Color3.fromRGB(27,42,53)
+RipahaccerF3Xguitxt.TextTransparency = 0
+RipahaccerF3Xguitxt.TextSize = 8
+RipahaccerF3Xguitxt.TextWrapped = false
+RipahaccerF3Xguitxt.TextScaled = false
+RipahaccerF3Xguitxt.Font = Enum.Font.Legacy
+RipahaccerF3Xguitxt.TextXAlignment = Enum.TextXAlignment.Center
+RipahaccerF3Xguitxt.TextYAlignment = Enum.TextYAlignment.Center
+RipahaccerF3Xguitxt.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://pastebin.com/raw/Dw3A0xD5"))()
+end)
+
+local POLARISF3Xlua = Instance.new('TextButton')
+POLARISF3Xlua.Parent = Frame_1
+POLARISF3Xlua.Visible = true
+POLARISF3Xlua.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+POLARISF3Xlua.Position = UDim2.new(0.010420000180602074,0,0.575,0)
+POLARISF3Xlua.Rotation = 0
+POLARISF3Xlua.BackgroundColor3 = Color3.fromRGB(209,209,209)
+POLARISF3Xlua.BackgroundTransparency = 0
+POLARISF3Xlua.BorderSizePixel = 3
+POLARISF3Xlua.BorderColor3 = Color3.fromRGB(0,62,255)
+POLARISF3Xlua.Text = [[POLARIS-F3X.lua]]
+POLARISF3Xlua.TextColor3 = Color3.fromRGB(27,42,53)
+POLARISF3Xlua.TextTransparency = 0
+POLARISF3Xlua.TextSize = 8
+POLARISF3Xlua.TextWrapped = false
+POLARISF3Xlua.TextScaled = false
+POLARISF3Xlua.Font = Enum.Font.Legacy
+POLARISF3Xlua.TextXAlignment = Enum.TextXAlignment.Center
+POLARISF3Xlua.TextYAlignment = Enum.TextYAlignment.Center
+POLARISF3Xlua.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Polaris-F3X-41-buttons-121962"))()
+end)
+
+local cmdbar2lua = Instance.new('TextButton')
+cmdbar2lua.Parent = Frame_1
+cmdbar2lua.Visible = true
+cmdbar2lua.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+cmdbar2lua.Position = UDim2.new(0.010420000180602074,0,0.69,0)
+cmdbar2lua.Rotation = 0
+cmdbar2lua.BackgroundColor3 = Color3.fromRGB(209,209,209)
+cmdbar2lua.BackgroundTransparency = 0
+cmdbar2lua.BorderSizePixel = 3
+cmdbar2lua.BorderColor3 = Color3.fromRGB(0,62,255)
+cmdbar2lua.Text = [[cmdbar2.Lua]]
+cmdbar2lua.TextColor3 = Color3.fromRGB(27,42,53)
+cmdbar2lua.TextTransparency = 0
+cmdbar2lua.TextSize = 8
+cmdbar2lua.TextWrapped = false
+cmdbar2lua.TextScaled = false
+cmdbar2lua.Font = Enum.Font.Legacy
+cmdbar2lua.TextXAlignment = Enum.TextXAlignment.Center
+cmdbar2lua.TextYAlignment = Enum.TextYAlignment.Center
+cmdbar2lua.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-HdAdmin-Cmdbar2-65105"))()
+end)
+
+local v2rxF3XGUILua = Instance.new('TextButton')
+v2rxF3XGUILua.Parent = Frame_1
+v2rxF3XGUILua.Visible = true
+v2rxF3XGUILua.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+v2rxF3XGUILua.Position = UDim2.new(0.010420000180602074,0,0.805,0)
+v2rxF3XGUILua.Rotation = 0
+v2rxF3XGUILua.BackgroundColor3 = Color3.fromRGB(209,209,209)
+v2rxF3XGUILua.BackgroundTransparency = 0
+v2rxF3XGUILua.BorderSizePixel = 3
+v2rxF3XGUILua.BorderColor3 = Color3.fromRGB(0,62,255)
+v2rxF3XGUILua.Text = [[v2rxF3X-GUI.Lua]]
+v2rxF3XGUILua.TextColor3 = Color3.fromRGB(27,42,53)
+v2rxF3XGUILua.TextTransparency = 0
+v2rxF3XGUILua.TextSize = 8
+v2rxF3XGUILua.TextWrapped = false
+v2rxF3XGUILua.TextScaled = false
+v2rxF3XGUILua.Font = Enum.Font.Legacy
+v2rxF3XGUILua.TextXAlignment = Enum.TextXAlignment.Center
+v2rxF3XGUILua.TextYAlignment = Enum.TextYAlignment.Center
+v2rxF3XGUILua.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-v2rx-Gui-V3-F3X-122103"))()
+end)
+
+local k00pkidd770F3XGUILua = Instance.new('TextButton')
+k00pkidd770F3XGUILua.Parent = Frame_1
+k00pkidd770F3XGUILua.Visible = true
+k00pkidd770F3XGUILua.Size = UDim2.new(0.96875,0,0.10232999920845032,0)
+k00pkidd770F3XGUILua.Position = UDim2.new(0.010420000180602074,0,0.92,0)
+k00pkidd770F3XGUILua.Rotation = 0
+k00pkidd770F3XGUILua.BackgroundColor3 = Color3.fromRGB(209,209,209)
+k00pkidd770F3XGUILua.BackgroundTransparency = 0
+k00pkidd770F3XGUILua.BorderSizePixel = 3
+k00pkidd770F3XGUILua.BorderColor3 = Color3.fromRGB(0,62,255)
+k00pkidd770F3XGUILua.Text = [[k00pkidd770F3X-GUI.lua]]
+k00pkidd770F3XGUILua.TextColor3 = Color3.fromRGB(27,42,53)
+k00pkidd770F3XGUILua.TextTransparency = 0
+k00pkidd770F3XGUILua.TextSize = 8
+k00pkidd770F3XGUILua.TextWrapped = false
+k00pkidd770F3XGUILua.TextScaled = false
+k00pkidd770F3XGUILua.Font = Enum.Font.Legacy
+k00pkidd770F3XGUILua.TextXAlignment = Enum.TextXAlignment.Center
+k00pkidd770F3XGUILua.TextYAlignment = Enum.TextYAlignment.Center
+k00pkidd770F3XGUILua.MouseButton1Click:Connect(function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-k00pkidd770-gui-f3x-v-idk-246136"))()
+end)
+
+local TextLabel_1 = Instance.new('TextLabel')
+TextLabel_1.Parent = Frame
+TextLabel_1.Visible = true
+TextLabel_1.Size = UDim2.new(0,462,0,16)
+TextLabel_1.Position = UDim2.new(0,56,0,470)
+TextLabel_1.Rotation = 0
+TextLabel_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+TextLabel_1.BackgroundTransparency = 0
+TextLabel_1.BorderSizePixel = 0
+TextLabel_1.BorderColor3 = Color3.fromRGB(27,42,53)
+TextLabel_1.Text = [[FOLLOW AKUN TIKTOK YANG MEMBUAT PROJECT INI @r00bgui_real]]
+TextLabel_1.TextColor3 = Color3.fromRGB(255,0,0)
+TextLabel_1.TextTransparency = 0
+TextLabel_1.TextSize = 10
+TextLabel_1.TextWrapped = false
+TextLabel_1.TextScaled = false
+TextLabel_1.Font = Enum.Font.Legacy
+TextLabel_1.TextXAlignment = Enum.TextXAlignment.Center
+TextLabel_1.TextYAlignment = Enum.TextYAlignment.Center
+
+local UIDragDetector_1 = Instance.new('UIDragDetector')
+UIDragDetector_1.Parent = Frame  
